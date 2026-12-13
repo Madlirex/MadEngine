@@ -55,6 +55,12 @@ public class HierarchyDrawer : PanelDrawer
 
             ImGui.TreePop();
         }
+
+        if (ImGuiEx.IsClickedOutside(ImGuiMouseButton.Right))
+        {
+            context.RightClicked = _sceneGameObject;
+            HierarchyPopup.Open();
+        }
         
         ImGui.PopID();
         ImGui.PopStyleVar();
