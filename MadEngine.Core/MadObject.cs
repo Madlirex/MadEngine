@@ -1,9 +1,15 @@
 ﻿namespace MadEngine.Core;
 
+/// <summary>
+/// Base class for all engine objects.
+/// </summary>
 public abstract class MadObject : IDisposable
 {
     [DoNotSave] private bool _initialized;
     
+    /// <summary>
+    /// Name of the MadObject instance.
+    /// </summary>
     public string Name
     {
         get => NameInternal;
@@ -16,9 +22,12 @@ public abstract class MadObject : IDisposable
     }
 
     protected virtual string NameInternal { get; set; } = "NewObject";
-
-    private Guid _guid = Guid.NewGuid();
+    
+    /// <summary>
+    /// Unique ID of the MadObject instance.
+    /// </summary>
     public Guid Guid { get => _guid; set => SetGuid(value); }
+    private Guid _guid = Guid.NewGuid();
 
     [DoNotSave] protected bool Disposed { get; private set; }
     [DoNotSave] public static bool SuppressRegistration { get; set; } = false;

@@ -1,0 +1,15 @@
+{
+    "$type": "MadEngine.Core.SceneManagement.Scene, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "$guid": "63ad646e-2e21-41a7-b39c-62ae6e5fa221",
+    "$data": {
+        "MainCamera": "2a55121c-2ea8-4f99-b16e-35cd4f65781c",
+        "NameInternal": "NewScene_1",
+        "_mainCamera": "2a55121c-2ea8-4f99-b16e-35cd4f65781c",
+        "_gameObjects": [],
+        "Name": "NewScene_1",
+        "Guid": "63ad646e-2e21-41a7-b39c-62ae6e5fa221",
+        "_guid": "63ad646e-2e21-41a7-b39c-62ae6e5fa221"
+    },
+    "GameObjects": [],
+    "Components": []
+}
