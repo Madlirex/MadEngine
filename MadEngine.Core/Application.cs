@@ -2,7 +2,7 @@
 
 public static class Application
 {
-    private static ProjectInfo ProjectInfo => ProjectSettingsRegistry.GetSettings<ProjectInfo>() ?? ProjectSettingsRegistry.CreateSettings<ProjectInfo>();
+    private static ProjectInfo ProjectInfo => ProjectSettingsRegistry.GetOrCreateSettings<ProjectInfo>();
     
     public static string PersistentDataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), ProjectInfo.Company, ProjectInfo.Name);
     public static string Directory = string.Empty;

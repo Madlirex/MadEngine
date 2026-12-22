@@ -8,6 +8,7 @@ public static class ProjectSettingsRegistry
     
     public static T? GetSettings<T>() where T : ProjectSettings => Instance.GetSettings<T>();
     public static T CreateSettings<T>() where T : ProjectSettings, new() => Instance.CreateSettings<T>();
+    public static T GetOrCreateSettings<T>() where T : ProjectSettings, new() => Instance.GetOrCreateSettings<T>();
 }
 
 internal class ProjectSettingsEngine : Registry
@@ -42,5 +43,10 @@ internal class ProjectSettingsEngine : Registry
         T settings = new T();
         _projectSettings.Add(settings);
         return settings;
+    }
+
+    public T GetOrCreateSettings<T>() where T : ProjectSettings, new()
+    {
+        return GetSettings<T>() ?? CreateSettings<T>();
     }
 }
