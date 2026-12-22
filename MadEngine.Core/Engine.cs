@@ -6,10 +6,9 @@ namespace MadEngine.Core;
 
 public class Engine
 {
-    public FlatBackground Background;
+    public FlatBackground Background = new();
     public void Initialize()
     {
-        Background = new();
         Background.Initialize();
         
         GL.Enable(EnableCap.DepthTest);
