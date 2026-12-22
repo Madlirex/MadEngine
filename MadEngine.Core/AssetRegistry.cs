@@ -3,13 +3,21 @@
 public static class AssetRegistry
 {
     public static Asset[] Assets => [.. _assets.Values];
-    
+
+    public static IReadOnlyDictionary<string, Guid> GuidByPath => _guidByPath;
     private static Dictionary<string, Guid> _guidByPath = new();
+
+    public static IReadOnlyDictionary<Guid, string> PathByGuid => _pathByGuid;
+
     private static Dictionary<Guid, string> _pathByGuid = new();
+    
+    public static IReadOnlyDictionary<Guid, Asset> AssetsByGuid => _assets;
     private static Dictionary<Guid, Asset> _assets = new();
+
+    public static IReadOnlyDictionary<Type, List<Asset>> AssetRegistries => _assetRegistries;
     private static Dictionary<Type, List<Asset>> _assetRegistries = new();
 
-    public static Dictionary<Guid, MadObject> ObjectMap => _objectMap;
+    public static IReadOnlyDictionary<Guid, MadObject> ObjectMap => _objectMap;
     private static Dictionary<Guid, MadObject> _objectMap = new();
 
     public static void Register(MadObject obj)
@@ -31,7 +39,7 @@ public static class AssetRegistry
         if (_assets.ContainsKey(asset.Guid))
         {
             Console.WriteLine($"[Warning] Duplicate GUID {asset.Guid} found for asset '{asset.AbsolutePath}'. Regenerating a fresh runtime GUID.");
-            asset.Guid = Guid.NewGuid(); 
+            asset.SetGuid(Guid.NewGuid());
         }
         
         if (_guidByPath.ContainsKey(asset.AbsolutePath))
@@ -61,6 +69,7 @@ public static class AssetRegistry
         _assets.Remove(asset.Guid);
         
         _assetRegistries[asset.GetType()].Remove(asset);
+        if (_assetRegistries[asset.GetType()].Count == 0) _assetRegistries.Remove(asset.GetType());
     }
 
     public static void GetUniquePath(Asset asset)
@@ -77,7 +86,7 @@ public static class AssetRegistry
             newPath = Path.Combine(asset.FullDir, $"{asset.Name}_{i}{asset.Extension}");
         }
 
-        asset.Name = asset.Name + "_" + i;
+        asset.SetName(asset.Name + "_" + i);
     }
 
     public static void RegisterObject(MadObject obj)
@@ -107,12 +116,7 @@ public static class AssetRegistry
     
     public static Guid? GetGuid(string path)
     {
-        if (_guidByPath.TryGetValue(path, out Guid guid))
-        {
-            return guid;
-        }
-    
-        return null;
+        return _guidByPath.GetValueOrDefault(path);
     }
 
     public static string? GetPath(Guid guid)
@@ -122,9 +126,14 @@ public static class AssetRegistry
 
     public static MadObject[] GetObjectsImplementing(Type type)
     {
-        return _objectMap.Values.Where(type.IsInstanceOfType).ToArray();
+        return [.. _objectMap.Values.Where(type.IsInstanceOfType)];
     }
 
+    public static Asset[] GetAssetsImplementing(Type type)
+    {
+        return [.. _assets.Values.Where(type.IsInstanceOfType)];
+    }
+    
     public static void Clear()
     {
         foreach (var pair in _objectMap.ToArray())
