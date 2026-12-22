@@ -22,6 +22,9 @@ public static class AssetRegistry
 
     public static void Register(MadObject obj)
     {
+        if (_objectMap.TryGetValue(obj.Guid, out var existing) && ReferenceEquals(existing, obj))
+            return;
+        
         RegisterObject(obj);
         if(obj is Asset asset) RegisterAsset(asset);
     }
@@ -67,7 +70,8 @@ public static class AssetRegistry
         _guidByPath.Remove(path);
         _pathByGuid.Remove(asset.Guid);
         _assets.Remove(asset.Guid);
-        
+
+        if (!_assetRegistries.ContainsKey(asset.GetType())) return;
         _assetRegistries[asset.GetType()].Remove(asset);
         if (_assetRegistries[asset.GetType()].Count == 0) _assetRegistries.Remove(asset.GetType());
     }
@@ -91,7 +95,7 @@ public static class AssetRegistry
 
     public static void RegisterObject(MadObject obj)
     {
-        if (_assets.ContainsKey(obj.Guid))
+        if (_objectMap.ContainsKey(obj.Guid))
         {
             Console.WriteLine($"[Warning] Duplicate GUID {obj.Guid} found for object {obj.Name}'. Regenerating a fresh runtime GUID.");
             obj.SetGuid(Guid.NewGuid()); 

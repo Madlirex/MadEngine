@@ -1,4 +1,6 @@
-﻿namespace MadEngine.Core.SceneManagement;
+﻿using MadEngine.Core.AssetManagement;
+
+namespace MadEngine.Core.SceneManagement;
 
 public static class SceneManager
 {
@@ -17,12 +19,20 @@ public static class SceneManager
 
     public static void LoadScene(Scene scene)
     {
+        if (_activeScene != null) UnloadScene(_activeScene);
         _activeScene = scene;
+        var importer = ImporterRegistry.GetImporter(typeof(Scene)) as SceneImporter;
+        importer?.Load(scene.AbsolutePath);
     }
 
     public static void LoadScene(int index)
     {
         if (Scenes.Count == 0) Scenes.Add(new Scene());
-        _activeScene = Scenes[index];
+        LoadScene(Scenes[index]);
+    }
+
+    public static void UnloadScene(Scene scene)
+    {
+        scene.ClearUnsafe();
     }
 }

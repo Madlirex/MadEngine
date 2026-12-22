@@ -2,7 +2,6 @@
     "$type": "MadEngine.Core.Material, GameScripts.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
     "$guid": "94f8c704-bb7b-40f0-ac32-117fb501b719",
     "$data": {
-        "NameInternal": "NewMaterial2",
         "Shader": "6fd0cb41-a5cd-436e-bcef-4cae1de6b638",
         "Prefix": "material.",
         "Textures": {
@@ -38,6 +37,7 @@
         },
         "Name": "NewMaterial2",
         "Guid": "94f8c704-bb7b-40f0-ac32-117fb501b719",
+        "_name": "NewMaterial2",
         "_guid": "94f8c704-bb7b-40f0-ac32-117fb501b719"
     }
 }

@@ -66,12 +66,10 @@ public class SceneImporter : Importer<Scene>
 
             if (string.IsNullOrEmpty(typeStr)) continue;
             Type compType = AssemblyProvider.GetType(typeStr)!;
-            
-            if (compType is { IsAbstract: false })
-            {
-                Component comp = (Component)Activator.CreateInstance(compType)!;
-                comp.Guid = guid;
-            }
+
+            if (compType is not { IsAbstract: false }) continue;
+            Component comp = (Component)Activator.CreateInstance(compType)!;
+            comp.Guid = guid;
         }
     }
 
@@ -113,9 +111,14 @@ public class SceneImporter : Importer<Scene>
 
     public override Scene Import(string path)
     {
+        return AssetRegistry.GetAsset((Guid)AssetRegistry.GetGuid(path)!) as Scene ?? new Scene();
+    }
+    
+    public Scene Load(string path)
+    {
         JsonNode json = Unpack(path);
 
-        Scene obj = ImportFromJson(json);
+        Scene obj = LoadFromJson(json);
         
         return obj;
     }
@@ -125,7 +128,7 @@ public class SceneImporter : Importer<Scene>
         return SerializerRegistry.GetSerializer(typeof(Scene))!.Deserialize(json) as Scene ?? new Scene();
     }
 
-    public Scene ImportFromJson(JsonNode json, bool instantiate = true)
+    public Scene LoadFromJson(JsonNode json, bool instantiate = true)
     {
         if(instantiate) InstantiateObjects(json);
         Guid guid = json["$guid"]!.GetGuid();

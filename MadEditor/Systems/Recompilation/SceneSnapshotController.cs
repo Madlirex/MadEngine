@@ -26,6 +26,6 @@ public static class SceneSnapshotController
         if (instantiate)
             AssetRegistry.Register(importer?.InstantiateFromJson(_cachedState)!);
         
-        return importer?.ImportFromJson(_cachedState, instantiate) ?? new Scene();
+        return importer?.LoadFromJson(_cachedState, instantiate) ?? new Scene();
     }
 }

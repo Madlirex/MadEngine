@@ -2,7 +2,6 @@
     "$type": "MadEngine.Core.Mesh, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
     "$guid": "0ba72dd3-2a1b-488a-b0e6-35822c9889a7",
     "$data": {
-        "NameInternal": "NewMesh",
         "_vertices": [
             {
                 "Normal": [
@@ -429,6 +428,7 @@
         ],
         "Name": "NewMesh",
         "Guid": "0ba72dd3-2a1b-488a-b0e6-35822c9889a7",
+        "_name": "NewMesh",
         "_guid": "0ba72dd3-2a1b-488a-b0e6-35822c9889a7"
     }
 }

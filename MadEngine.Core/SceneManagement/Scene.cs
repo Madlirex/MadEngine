@@ -55,15 +55,11 @@ public class Scene : Asset
         internal set => _mainCamera = value;
     }
 
-    
-
     protected override void OnDispose(bool disposing)
     {
         if (disposing)
         {
-            foreach(GameObject obj in GameObjects)
-                obj.Destroy();
-            
+            ClearUnsafe();
             SceneManager.Scenes.Remove(this);
         }
         base.OnDispose(disposing);
@@ -72,6 +68,12 @@ public class Scene : Asset
     public void Add(GameObject gameObject)
     {
         EngineCommandsManager.Enqueue(new AddGameObjectCommand(gameObject));
+    }
+
+    public void ClearUnsafe()
+    {
+        foreach(GameObject obj in GameObjects)
+            obj.Destroy();
     }
 
     public void Destroy(GameObject gameObject)

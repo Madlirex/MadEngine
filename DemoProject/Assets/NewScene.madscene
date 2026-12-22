@@ -2,12 +2,126 @@
     "$type": "MadEngine.Core.SceneManagement.Scene, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
     "$guid": "08b613e3-3f40-4309-9cf1-47e412190c10",
     "$data": {
-        "NameInternal": "NewScene",
-        "_gameObjects": [],
+        "MainCamera": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
+        "_mainCamera": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
+        "_gameObjects": [
+            "909aba8e-b737-4adf-9c57-e995da63d457"
+        ],
         "Name": "NewScene",
         "Guid": "08b613e3-3f40-4309-9cf1-47e412190c10",
+        "_name": "NewScene",
         "_guid": "08b613e3-3f40-4309-9cf1-47e412190c10"
     },
-    "GameObjects": [],
-    "Components": []
+    "GameObjects": [
+        {
+            "$type": "MadEngine.Core.GameObject, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "909aba8e-b737-4adf-9c57-e995da63d457",
+            "$data": {
+                "Transform": "6574f346-f6e7-4c6c-a160-2b58767cbc32",
+                "_components": [
+                    "6574f346-f6e7-4c6c-a160-2b58767cbc32",
+                    "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
+                    "fe7fed75-d9cb-45cb-aba7-c05fb8d7104b"
+                ],
+                "Name": "NewGameObject",
+                "Guid": "909aba8e-b737-4adf-9c57-e995da63d457",
+                "_name": "NewGameObject",
+                "_guid": "909aba8e-b737-4adf-9c57-e995da63d457"
+            }
+        }
+    ],
+    "Components": [
+        {
+            "$type": "MadEngine.Core.Transform, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "6574f346-f6e7-4c6c-a160-2b58767cbc32",
+            "$data": {
+                "EulerRotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "Parent": null,
+                "Position": [
+                    0,
+                    0,
+                    0
+                ],
+                "Rotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "Scale": [
+                    1,
+                    1,
+                    1
+                ],
+                "_parent": null,
+                "_children": [],
+                "_eulerRotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "_gameObject": "909aba8e-b737-4adf-9c57-e995da63d457",
+                "Name": "NewComponent",
+                "Guid": "6574f346-f6e7-4c6c-a160-2b58767cbc32",
+                "_name": "NewComponent",
+                "_guid": "6574f346-f6e7-4c6c-a160-2b58767cbc32"
+            }
+        },
+        {
+            "$type": "MadEngine.Core.Camera, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
+            "$data": {
+                "IsMainCameraInstance": true,
+                "Yaw": -90,
+                "Pitch": 0,
+                "Fov": 90,
+                "_isMainCamera": false,
+                "Width": 766,
+                "Height": 566,
+                "DepthNear": 0.01,
+                "DepthFar": 1000,
+                "Front": [
+                    -0,
+                    -0,
+                    -1
+                ],
+                "Up": [
+                    0,
+                    1,
+                    0
+                ],
+                "Right": [
+                    1,
+                    0,
+                    0
+                ],
+                "_yaw": -1.5707964,
+                "_pitch": 0,
+                "_fov": 1.5707964,
+                "Speed": 1,
+                "_gameObject": "909aba8e-b737-4adf-9c57-e995da63d457",
+                "Name": "NewComponent",
+                "Guid": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
+                "_name": "NewComponent",
+                "_guid": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6"
+            }
+        },
+        {
+            "$type": "MadEngine.MeshRenderer, GameScripts.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "fe7fed75-d9cb-45cb-aba7-c05fb8d7104b",
+            "$data": {
+                "Mesh": "0ba72dd3-2a1b-488a-b0e6-35822c9889a7",
+                "Material": "89afd505-3e37-4441-8a2c-c4371e0e8df8",
+                "_gameObject": "909aba8e-b737-4adf-9c57-e995da63d457",
+                "Name": "NewComponent",
+                "Guid": "fe7fed75-d9cb-45cb-aba7-c05fb8d7104b",
+                "_name": "NewComponent",
+                "_guid": "fe7fed75-d9cb-45cb-aba7-c05fb8d7104b"
+            }
+        }
+    ]
 }

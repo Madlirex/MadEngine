@@ -45,6 +45,12 @@ public abstract class MadObject : IDisposable
 
     protected void RegisterChange(Action action)
     {
+        if (!_initialized || Disposed)
+        {
+            action.Invoke();
+            return;
+        }
+        
         AssetRegistry.Unregister(this);
         action.Invoke();
         AssetRegistry.Register(this);
