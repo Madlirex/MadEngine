@@ -55,7 +55,7 @@ public class Camera : Component
     public Vector3 Up = Vector3.UnitY;
     public Vector3 Right = Vector3.UnitX;
 
-    public override void OnDestroy()
+    protected override void OnDestroy()
     {
         if(MainCamera == this)
             MainCamera = null;

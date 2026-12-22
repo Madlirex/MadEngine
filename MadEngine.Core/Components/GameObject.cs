@@ -42,11 +42,6 @@ public class GameObject : MadObject
     {
         if (disposing)
         {
-            foreach (Component component in Components)
-            {
-                component.OnDestroy();
-            }
-
             var componentsArray = Components.ToArray();
             foreach (Component component in componentsArray)
             {
