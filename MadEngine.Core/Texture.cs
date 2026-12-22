@@ -20,7 +20,7 @@ public abstract class Texture : Asset, IStateUpdateable
     private ImageAsset? _image;
 
     protected override string DefaultName { get; set; } = "NewTexture";
-    protected  override string ExtensionInternal { get; set; } = ".tex";
+    protected  override string DefaultExtension { get; set; } = ".tex";
     
     public abstract TextureTarget Target { get; }
 

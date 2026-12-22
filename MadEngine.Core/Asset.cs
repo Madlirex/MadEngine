@@ -4,29 +4,22 @@ public abstract class Asset : MadObject
 {
     [DoNotSave] private bool _initialized;
     
-    protected override string DefaultName { get; set; } = "NewAsset";
+    public override string DefaultName => "NewAsset";
     [DoNotSave] public string AbsolutePath => Path.Combine(FullDir, $"{Name}{Extension}");
     [DoNotSave] public string RelativePath => Path.GetRelativePath(Application.Directory, AbsolutePath);
+    
+    [DoNotSave] public virtual string DefaultExtension => ".asset";
+    [DoNotSave] private string? _extension;
     [DoNotSave] public string Extension
     {
-        get => ExtensionInternal;
-        set
-        {
-            if(_initialized) AssetRegistry.Unregister(this);
-            ExtensionInternal = value;
-            if(_initialized) AssetRegistry.Register(this);
-        }
+        get => _extension ??= DefaultExtension;
+        set => RegisterChange(() => _extension = value);
     }
-    [DoNotSave] protected virtual string ExtensionInternal { get; set; } = ".asset";
+    
     [DoNotSave] public string FullDir
     {
         get => _fullDir;
-        set
-        {
-            if(_initialized) AssetRegistry.Unregister(this);
-            _fullDir = value;
-            if(_initialized) AssetRegistry.Register(this);
-        }
+        set => RegisterChange(() => _fullDir = value);
     }
     [DoNotSave] private string _fullDir = Application.AssetsPath;
     [DoNotSave] public string RelativeDir => Path.GetRelativePath(Application.Directory, FullDir);

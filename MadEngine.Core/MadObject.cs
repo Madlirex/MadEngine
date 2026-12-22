@@ -43,7 +43,7 @@ public abstract class MadObject : IDisposable
         _initialized = true;
     }
 
-    private void RegisterChange(Action action)
+    protected void RegisterChange(Action action)
     {
         AssetRegistry.Unregister(this);
         action.Invoke();

@@ -4,6 +4,6 @@ namespace MadEngine;
 
 public class FolderAsset : Asset
 {
-    protected override string ExtensionInternal { get; set; } = "";
+    protected override string DefaultExtension { get; set; } = "";
     protected override string DefaultName { get; set; } = "NewFolder";
 }

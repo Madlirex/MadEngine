@@ -27,7 +27,7 @@ public class Mesh : Asset, IStateUpdateable
     }
 
     protected override string DefaultName { get; set; } = "NewMesh";
-    protected override string ExtensionInternal { get; set; } = ".mesh";
+    protected override string DefaultExtension { get; set; } = ".mesh";
 
     public Mesh()
     {
