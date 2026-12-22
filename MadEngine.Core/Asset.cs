@@ -40,13 +40,4 @@ public abstract class Asset : MadObject
     {
         Dispose(false);
     }
-
-    protected override void OnDispose(bool disposing)
-    {
-        if (disposing)
-        {
-            AssetRegistry.UnregisterAsset(this);
-        }
-        base.OnDispose(disposing);
-    }
 }

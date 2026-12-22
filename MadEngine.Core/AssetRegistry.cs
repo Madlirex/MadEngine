@@ -2,7 +2,7 @@
 
 public static class AssetRegistry
 {
-    public static Asset[] Assets => _assets.Values.ToArray();
+    public static Asset[] Assets => [.. _assets.Values];
     
     private static Dictionary<string, Guid> _guidByPath = new();
     private static Dictionary<Guid, string> _pathByGuid = new();
@@ -85,7 +85,7 @@ public static class AssetRegistry
         if (_assets.ContainsKey(obj.Guid))
         {
             Console.WriteLine($"[Warning] Duplicate GUID {obj.Guid} found for object {obj.Name}'. Regenerating a fresh runtime GUID.");
-            obj.Guid = Guid.NewGuid(); 
+            obj.SetGuid(Guid.NewGuid()); 
         }   
         _objectMap.Add(obj.Guid, obj);
     }

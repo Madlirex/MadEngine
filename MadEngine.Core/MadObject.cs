@@ -49,6 +49,16 @@ public abstract class MadObject : IDisposable
         action.Invoke();
         AssetRegistry.Register(this);
     }
+
+    internal void SetGuid(Guid guid)
+    {
+        _guid = guid;
+    }
+
+    internal void SetName(string name)
+    {
+        _name = name;
+    }
     
     ~MadObject()
     {
