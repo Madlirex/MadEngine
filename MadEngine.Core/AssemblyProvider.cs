@@ -35,23 +35,27 @@ public static class AssemblyProvider
     
     public static Type[] GetAllTypes()
     {
-        return Assemblies.SelectMany(a => a.GetTypes()).ToArray();
+        return [.. Assemblies.SelectMany(a => a.GetTypes())];
     }
 
     public static Type[] GetTypesImplementing(Type baseType)
     {
-        return Assemblies
-            .SelectMany(a => a.GetTypes())
-            .Where(t => t is { IsClass: true, IsAbstract: false } && baseType.IsAssignableFrom(t))
-            .ToArray();
+        return
+        [
+            .. Assemblies
+                .SelectMany(a => a.GetTypes())
+                .Where(t => t is { IsClass: true, IsAbstract: false } && baseType.IsAssignableFrom(t))
+        ];
     }
 
     public static Type[] GetTypesWithName(string name)
     {
-        return Assemblies
-            .SelectMany(a => a.GetTypes())
-            .Where(t => t.Name == name)
-            .ToArray();
+        return
+        [
+            .. Assemblies
+                .SelectMany(a => a.GetTypes())
+                .Where(t => t.Name == name)
+        ];
     }
 
     public static void InitializeAssemblies()
@@ -71,7 +75,7 @@ public static class AssemblyProvider
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[Engine Error] Failed to load dynamic GameScripts.dll: {ex.Message}");
+            Console.WriteLine($"[Engine Error] Failed to load dynamic GameScripts.Runtime.dll: {ex.Message}");
         }
     }
 }
