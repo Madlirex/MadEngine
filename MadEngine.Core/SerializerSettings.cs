@@ -4,7 +4,7 @@ namespace MadEngine.Core;
 
 public static class SerializerSettings
 {
-    public static JsonSerializerOptions SerializerOptions => new JsonSerializerOptions()
+    public static JsonSerializerOptions SerializerOptions => new()
     {
         WriteIndented = true,
         IndentSize = 4,

@@ -1,5 +1,4 @@
 ﻿using OpenTK.Graphics.OpenGL4;
-using StbImageSharp;
 
 namespace MadEngine.Core;
 
@@ -19,8 +18,8 @@ public abstract class Texture : Asset, IStateUpdateable
 
     private ImageAsset? _image;
 
-    protected override string DefaultName { get; set; } = "NewTexture";
-    protected  override string DefaultExtension { get; set; } = ".tex";
+    public override string DefaultName => "NewTexture";
+    public  override string DefaultExtension => ".tex";
     
     public abstract TextureTarget Target { get; }
 

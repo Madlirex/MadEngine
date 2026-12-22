@@ -2,6 +2,6 @@
 
 public class ImageAsset : Asset
 {
-    protected override string DefaultName { get; set; } = "NewImage";
+    public override string DefaultName => "NewImage";
     [DoNotSave] public string Path => AbsolutePath;
 }
