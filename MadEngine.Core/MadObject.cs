@@ -4,27 +4,26 @@ public abstract class MadObject : IDisposable
 {
     [DoNotSave] private bool _initialized;
     
+    public virtual string DefaultName => "NewMadObject";
+    private string? _name;
     public string Name
     {
-        get => NameInternal;
-        set
-        {
-            if(_initialized) AssetRegistry.Unregister(this);
-            NameInternal = value;
-            if(_initialized) AssetRegistry.Register(this);
-        }
+        get => _name ??= DefaultName;
+        set => RegisterChange(() => _name = value);
     }
 
-    protected virtual string NameInternal { get; set; } = "NewObject";
-
     private Guid _guid = Guid.NewGuid();
-    public Guid Guid { get => _guid; set => SetGuid(value); }
+    public Guid Guid 
+    { 
+        get => _guid; 
+        set => RegisterChange(() => _guid = value); 
+    }
 
     [DoNotSave] protected bool Disposed { get; private set; }
-    [DoNotSave] public static bool SuppressRegistration { get; set; } = false;
+    [DoNotSave] public static bool SuppressRegistration { get; set; }
 
     public MadObject()
-    {
+    { 
         if (SuppressRegistration) return;
         AssetRegistry.Register(this);
         _initialized = true;
@@ -43,6 +42,13 @@ public abstract class MadObject : IDisposable
         AssetRegistry.Register(this);
         _initialized = true;
     }
+
+    private void RegisterChange(Action action)
+    {
+        AssetRegistry.Unregister(this);
+        action.Invoke();
+        AssetRegistry.Register(this);
+    }
     
     ~MadObject()
     {
@@ -51,14 +57,8 @@ public abstract class MadObject : IDisposable
 
     public void Destroy()
     {
+        OnDestroy();
         Dispose();
-    }
-    
-    public void SetGuid(Guid guid)
-    {
-        if(_initialized) AssetRegistry.Unregister(this);
-        _guid = guid;
-        if(_initialized) AssetRegistry.Register(this); 
     }
 
     public override string ToString()
@@ -66,6 +66,7 @@ public abstract class MadObject : IDisposable
         return $"{Name}##{Guid}";
     }
 
+    protected virtual void OnDestroy() {}
     protected virtual void OnDispose(bool disposing) {}
     
     protected void Dispose(bool disposing)

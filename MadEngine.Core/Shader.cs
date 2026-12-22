@@ -54,7 +54,7 @@ public class Shader : Asset
     [DoNotSave] private string _projectFragmentPath = "";
     [DoNotSave] private string _relativeFragmentPath = "";
 
-    protected override string NameInternal { get; set; } = "NewShader";
+    protected override string DefaultName { get; set; } = "NewShader";
     protected override string ExtensionInternal { get; set; } = ".shader";
 
     public Shader(string vertexPath, string fragmentPath)

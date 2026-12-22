@@ -15,7 +15,7 @@ public class Material : Asset
     [ShowInInspector] public Dictionary<string, float> Floats = new();
     [ShowInInspector] public Dictionary<string, int> Ints = new();
 
-    protected override string NameInternal { get; set; } = "NewMaterial";
+    protected override string DefaultName { get; set; } = "NewMaterial";
     protected override string ExtensionInternal { get; set; } = ".mat";
 
     public Material() { }

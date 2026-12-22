@@ -47,7 +47,7 @@ public class Scene : Asset
     [DoNotSave] private readonly List<Renderer> _renderers = [];
     public IReadOnlyList<Renderer> Renderers => _renderers;
     
-    protected override string NameInternal { get; set; } = "NewScene";
+    protected override string DefaultName { get; set; } = "NewScene";
     protected override string ExtensionInternal { get; set; } = ".madscene";
 
     public Scene()

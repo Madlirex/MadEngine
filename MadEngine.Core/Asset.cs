@@ -4,7 +4,7 @@ public abstract class Asset : MadObject
 {
     [DoNotSave] private bool _initialized;
     
-    protected override string NameInternal { get; set; } = "NewAsset";
+    protected override string DefaultName { get; set; } = "NewAsset";
     [DoNotSave] public string AbsolutePath => Path.Combine(FullDir, $"{Name}{Extension}");
     [DoNotSave] public string RelativePath => Path.GetRelativePath(Application.Directory, AbsolutePath);
     [DoNotSave] public string Extension
