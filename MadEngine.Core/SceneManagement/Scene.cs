@@ -2,6 +2,28 @@
 
 public class Scene : Asset
 {
+    public override string DefaultName => "NewScene";
+    public override string DefaultExtension => ".madscene";
+    
+    public void ClearMainCamera() => _mainCamera = null;
+    public Camera? GetMainCamera() => _mainCamera;
+
+    private Camera? _mainCamera;
+    
+    private readonly List<GameObject> _gameObjects = [];
+    public IReadOnlyList<GameObject> GameObjects => _gameObjects;
+
+    [DoNotSave] private readonly List<Light> _lights = [];
+    public IReadOnlyList<Light> Lights => _lights;
+
+    [DoNotSave] private readonly List<Renderer> _renderers = [];
+    public IReadOnlyList<Renderer> Renderers => _renderers;
+
+    public Scene()
+    {
+        SceneManager.Scenes.Add(this);
+    }
+    
     public Camera MainCamera
     {
         get
@@ -33,27 +55,7 @@ public class Scene : Asset
         internal set => _mainCamera = value;
     }
 
-    public void ClearMainCamera() => _mainCamera = null;
-    public Camera? GetMainCamera() => _mainCamera;
-
-    private Camera? _mainCamera;
     
-    private readonly List<GameObject> _gameObjects = [];
-    public IReadOnlyList<GameObject> GameObjects => _gameObjects;
-
-    [DoNotSave] private readonly List<Light> _lights = [];
-    public IReadOnlyList<Light> Lights => _lights;
-
-    [DoNotSave] private readonly List<Renderer> _renderers = [];
-    public IReadOnlyList<Renderer> Renderers => _renderers;
-    
-    protected override string DefaultName { get; set; } = "NewScene";
-    protected override string DefaultExtension { get; set; } = ".madscene";
-
-    public Scene()
-    {
-        SceneManager.Scenes.Add(this);
-    }
 
     protected override void OnDispose(bool disposing)
     {
@@ -148,14 +150,14 @@ public class Scene : Asset
 
     public void UnregisterComponent(Component component)
     {
-        if (component is Light light)
+        switch (component)
         {
-            _lights.Remove(light);
-        }
-
-        if (component is Renderer renderer)
-        {
-            _renderers.Remove(renderer);
+            case Light light:
+                _lights.Remove(light);
+                break;
+            case Renderer renderer:
+                _renderers.Remove(renderer);
+                break;
         }
     }
 }

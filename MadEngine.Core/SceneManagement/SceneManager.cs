@@ -2,7 +2,16 @@
 
 public static class SceneManager
 {
-    public static Scene ActiveScene => _activeScene ??= new Scene();
+    public static Scene ActiveScene
+    {
+        get
+        {
+            if(_activeScene == null)
+                LoadScene(0);
+            return _activeScene!;
+        }
+    }
+
     private static Scene? _activeScene;
     public static List<Scene> Scenes = [];
 
