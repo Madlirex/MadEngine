@@ -1,4 +1,6 @@
-﻿namespace MadEngine.Core.AssetManagement;
+﻿using MadEngine.Core.SceneManagement;
+
+namespace MadEngine.Core.AssetManagement;
 
 public static class AssetManager
 {
@@ -97,6 +99,10 @@ public static class AssetManager
 
     public static void SaveAsset(Asset asset)
     {
+        if (asset is Scene scene)
+        {
+            if (scene != SceneManager.ActiveScene) return;
+        }
         var importer = ImporterRegistry.GetImporter(asset.GetType());
         importer?.Save(asset);
         AssetMeta.Save(asset);

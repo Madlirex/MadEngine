@@ -51,7 +51,7 @@ public class SceneImporter : Importer<Scene>
                 if (node is not JsonObject goJson) continue;
 
                 Guid guid = goJson["$guid"]!.GetGuid();
-                GameObject obj = new GameObject() {Guid = guid};
+                GameObject obj = new GameObject(false) {Guid = guid};
             }
         }
         if (json["Components"] is not JsonArray componentsArray)
@@ -100,12 +100,15 @@ public class SceneImporter : Importer<Scene>
             if (string.IsNullOrEmpty(typeStr)) continue;
             
             Type compType = AssemblyProvider.GetType(typeStr)!;
-            
-            if (compType is { IsAbstract: false })
-            {
-                Component obj = (Component)AssetRegistry.GetObject(guid)!;
-                SerializerRegistry.GetClassSerializer(compType)!.DeserializeInto(obj, compJson["$data"]!);
-            }
+
+            if (compType is not { IsAbstract: false }) continue;
+            Component obj = (Component)AssetRegistry.GetObject(guid)!;
+            SerializerRegistry.GetClassSerializer(compType)!.DeserializeInto(obj, compJson["$data"]!);
+        }
+
+        foreach (var go in scene.GameObjects)
+        {
+            go.EnsureTransform();
         }
     }
 

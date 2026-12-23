@@ -136,4 +136,10 @@ public class Transform : Component
         rotation = Quaternion.FromMatrix(rotMatrix);
         rotation.Normalize();
     }
+
+    protected override void OnGameObjectAssign(GameObject gameObject)
+    {
+        gameObject.RemoveComponent<Transform>();
+        base.OnGameObjectAssign(gameObject);
+    }
 }

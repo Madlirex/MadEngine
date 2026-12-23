@@ -72,8 +72,13 @@ public class Scene : Asset
 
     public void ClearUnsafe()
     {
-        foreach(GameObject obj in GameObjects)
-            obj.Destroy();
+        var objs = _gameObjects.ToArray();
+        foreach (var obj in objs)
+        {
+            DestroyObjectSafe(obj);
+        }
+        
+        ClearMainCamera();
     }
 
     public void Destroy(GameObject gameObject)
@@ -101,7 +106,7 @@ public class Scene : Asset
     
     internal void DestroyObjectSafe(GameObject gameObject)
     {
-        _gameObjects.Remove(gameObject);
+        if (!_gameObjects.Remove(gameObject)) return;
         Unregister(gameObject);
         
         var children = gameObject.Transform.Children;

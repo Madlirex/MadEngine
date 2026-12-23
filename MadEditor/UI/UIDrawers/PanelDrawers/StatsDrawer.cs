@@ -1,5 +1,6 @@
 ﻿using ImGuiNET;
 using MadEngine.Core;
+using MadEngine.Core.SceneManagement;
 using OpenTK.Mathematics;
 
 namespace MadEditor;
@@ -40,5 +41,11 @@ public class StatsDrawer : PanelDrawer
             "None Selected";
         ImGui.Text($"Camera     : {cameraText}");
         ImGui.Text($"Viewport   : {viewportText}");
+        
+        ImGui.SeparatorText("Asset Registry");
+        ImGui.Text($"MadObjects : {AssetRegistry.ObjectMap.Count}");
+        ImGui.Text($"Assets     : {AssetRegistry.Assets.Length}");
+        ImGui.Text($"Components : {AssetRegistry.ObjectMap.Count(x => typeof(Transform).IsAssignableFrom(x.Value.GetType()))}");
+        ImGui.Text($"Renderers  : {AssetRegistry.ObjectMap.Count(x => typeof(Renderer).IsAssignableFrom(x.Value.GetType()))}/{SceneManager.ActiveScene.Renderers.Count}");
     }
 }

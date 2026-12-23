@@ -4,7 +4,10 @@ namespace MadEngine.Core;
 
 public class GameObject : MadObject
 {
-    public Transform Transform;
+    public Transform Transform => GetComponent<Transform>()
+                                  ?? throw new InvalidOperationException($"GameObject {Name} ({Guid}) has no Transform.");
+
+    public override string DefaultName => "NewGameObject";
 
     public IReadOnlyList<Component> Components => _components;
     private List<Component> _components = [];
@@ -12,12 +15,20 @@ public class GameObject : MadObject
     public event Action<Component>? ComponentAdded;
     public event Action<Component>? ComponentRemoved;
 
-    public GameObject()
+    public GameObject() : this(true) {}
+    
+    internal GameObject(bool createTransform)
     {
-        Name = "NewGameObject";
-        Transform = new();
-        _components.Add(Transform);
-        Transform.AssignGameObject(this);
+        if (createTransform) EnsureTransform();
+    }
+
+    internal void EnsureTransform()
+    {
+        if (GetComponent<Transform>() != null) return;
+
+        var transform = new Transform();
+        _components.Insert(0, transform);
+        transform.AssignGameObject(this);
     }
 
     public void Awake()
@@ -153,6 +164,7 @@ public class GameObject : MadObject
             return false;
         
         ComponentRemoved?.Invoke(component);
+        component.Destroy();
 
         return true;
     }

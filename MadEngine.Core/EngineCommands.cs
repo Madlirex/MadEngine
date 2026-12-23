@@ -42,3 +42,11 @@ public class RemoveComponentCommand(GameObject target, Component component) : En
         Target.RemoveComponentSafe(Component);
     }
 }
+
+public class LoadSceneCommand(Scene scene) : EngineCommand
+{
+    public override void Execute()
+    {
+        SceneManager.LoadSceneUnsafe(scene);
+    }
+}

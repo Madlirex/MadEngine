@@ -36,7 +36,7 @@ public abstract class MadObject : IDisposable
         _initialized = true;
     }
 
-    public void EndInit()
+    public virtual void EndInit()
     {
         if (_initialized) return;
         AssetRegistry.Register(this);

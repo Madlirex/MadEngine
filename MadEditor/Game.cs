@@ -79,15 +79,14 @@ public class EditorWindow : GameWindow
         
         _editorUI.Initialize();
 
-        Console.WriteLine("Loading scene...");
-        SceneManager.LoadScene(0);
-
         DateTime end = DateTime.Now;
         Debug.Log($"Startup finished in: {end - _start}");
         
         ProjectManager.ProjectInfo.RefreshLastOpened();
         ProjectManager.ProjectInfo.EditorVersion = EditorManifest.Data.Version;
         
+        Console.WriteLine("Loading scene...");
+        SceneManager.LoadSceneUnsafe(0);
         Engine.EditorStart(SceneManager.ActiveScene);
     }
 

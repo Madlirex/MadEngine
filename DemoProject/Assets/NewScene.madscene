@@ -5,7 +5,8 @@
         "MainCamera": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
         "_mainCamera": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
         "_gameObjects": [
-            "909aba8e-b737-4adf-9c57-e995da63d457"
+            "909aba8e-b737-4adf-9c57-e995da63d457",
+            "318b13b0-f47f-4155-9887-ed094c825c87"
         ],
         "Name": "NewScene",
         "Guid": "08b613e3-3f40-4309-9cf1-47e412190c10",
@@ -27,6 +28,20 @@
                 "Guid": "909aba8e-b737-4adf-9c57-e995da63d457",
                 "_name": "NewGameObject",
                 "_guid": "909aba8e-b737-4adf-9c57-e995da63d457"
+            }
+        },
+        {
+            "$type": "MadEngine.Core.GameObject, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "318b13b0-f47f-4155-9887-ed094c825c87",
+            "$data": {
+                "Transform": "e5f39c46-bd71-4840-907e-bcc63a3d066b",
+                "_components": [
+                    "e5f39c46-bd71-4840-907e-bcc63a3d066b"
+                ],
+                "Name": "NewGameObject2",
+                "Guid": "318b13b0-f47f-4155-9887-ed094c825c87",
+                "_name": "NewGameObject2",
+                "_guid": "318b13b0-f47f-4155-9887-ed094c825c87"
             }
         }
     ],
@@ -121,6 +136,46 @@
                 "Guid": "fe7fed75-d9cb-45cb-aba7-c05fb8d7104b",
                 "_name": "NewComponent",
                 "_guid": "fe7fed75-d9cb-45cb-aba7-c05fb8d7104b"
+            }
+        },
+        {
+            "$type": "MadEngine.Core.Transform, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "e5f39c46-bd71-4840-907e-bcc63a3d066b",
+            "$data": {
+                "EulerRotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "Parent": null,
+                "Position": [
+                    0,
+                    0,
+                    0
+                ],
+                "Rotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "Scale": [
+                    1,
+                    1,
+                    1
+                ],
+                "_parent": null,
+                "_children": [],
+                "_eulerRotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "_gameObject": "318b13b0-f47f-4155-9887-ed094c825c87",
+                "Name": "NewComponent",
+                "Guid": "e5f39c46-bd71-4840-907e-bcc63a3d066b",
+                "_name": "NewComponent",
+                "_guid": "e5f39c46-bd71-4840-907e-bcc63a3d066b"
             }
         }
     ]

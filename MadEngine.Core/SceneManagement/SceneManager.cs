@@ -19,10 +19,7 @@ public static class SceneManager
 
     public static void LoadScene(Scene scene)
     {
-        if (_activeScene != null) UnloadScene(_activeScene);
-        _activeScene = scene;
-        var importer = ImporterRegistry.GetImporter(typeof(Scene)) as SceneImporter;
-        importer?.Load(scene.AbsolutePath);
+        EngineCommandsManager.Enqueue(new LoadSceneCommand(scene));
     }
 
     public static void LoadScene(int index)
@@ -31,6 +28,20 @@ public static class SceneManager
         LoadScene(Scenes[index]);
     }
 
+    public static void LoadSceneUnsafe(Scene scene)
+    {
+        if (_activeScene != null) UnloadScene(_activeScene);
+        _activeScene = scene;
+        var importer = ImporterRegistry.GetImporter(typeof(Scene)) as SceneImporter;
+        importer?.Load(scene.AbsolutePath);
+    }
+
+    public static void LoadSceneUnsafe(int index)
+    {
+        if (Scenes.Count == 0) Scenes.Add(new Scene());
+        LoadSceneUnsafe(Scenes[index]);
+    }
+    
     public static void UnloadScene(Scene scene)
     {
         scene.ClearUnsafe();

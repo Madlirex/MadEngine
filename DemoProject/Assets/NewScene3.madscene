@@ -2,14 +2,112 @@
     "$type": "MadEngine.Core.SceneManagement.Scene, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
     "$guid": "0c575771-2cfc-4f24-8e85-031be43658b5",
     "$data": {
-        "MainCamera": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
-        "_mainCamera": "d14fa2e9-5ad2-41a7-ab10-09f3e75c14d6",
-        "_gameObjects": [],
+        "MainCamera": "fb70211b-3445-4458-b1f3-5206f7583ad7",
+        "_mainCamera": "fb70211b-3445-4458-b1f3-5206f7583ad7",
+        "_gameObjects": [
+            "b59433be-0a89-4a75-81b8-b7901ce4cc04"
+        ],
         "Name": "NewScene3",
         "Guid": "0c575771-2cfc-4f24-8e85-031be43658b5",
         "_name": "NewScene3",
         "_guid": "0c575771-2cfc-4f24-8e85-031be43658b5"
     },
-    "GameObjects": [],
-    "Components": []
+    "GameObjects": [
+        {
+            "$type": "MadEngine.Core.GameObject, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "b59433be-0a89-4a75-81b8-b7901ce4cc04",
+            "$data": {
+                "Transform": "f5cd4f2b-14a8-4025-81b2-e2b8851eff08",
+                "_components": [
+                    "f5cd4f2b-14a8-4025-81b2-e2b8851eff08",
+                    "fb70211b-3445-4458-b1f3-5206f7583ad7"
+                ],
+                "Name": "NewGameObject",
+                "Guid": "b59433be-0a89-4a75-81b8-b7901ce4cc04",
+                "_name": "NewGameObject",
+                "_guid": "b59433be-0a89-4a75-81b8-b7901ce4cc04"
+            }
+        }
+    ],
+    "Components": [
+        {
+            "$type": "MadEngine.Core.Transform, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "f5cd4f2b-14a8-4025-81b2-e2b8851eff08",
+            "$data": {
+                "EulerRotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "Parent": null,
+                "Position": [
+                    0,
+                    0,
+                    0
+                ],
+                "Rotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "Scale": [
+                    1,
+                    1,
+                    1
+                ],
+                "_parent": null,
+                "_children": [],
+                "_eulerRotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "_gameObject": "b59433be-0a89-4a75-81b8-b7901ce4cc04",
+                "Name": "NewComponent",
+                "Guid": "f5cd4f2b-14a8-4025-81b2-e2b8851eff08",
+                "_name": "NewComponent",
+                "_guid": "f5cd4f2b-14a8-4025-81b2-e2b8851eff08"
+            }
+        },
+        {
+            "$type": "MadEngine.Core.Camera, MadEngine.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "$guid": "fb70211b-3445-4458-b1f3-5206f7583ad7",
+            "$data": {
+                "IsMainCameraInstance": true,
+                "Yaw": -90,
+                "Pitch": 0,
+                "Fov": 90,
+                "_isMainCamera": false,
+                "Width": 766,
+                "Height": 566,
+                "DepthNear": 0.01,
+                "DepthFar": 1000,
+                "Front": [
+                    -0,
+                    -0,
+                    -1
+                ],
+                "Up": [
+                    0,
+                    1,
+                    0
+                ],
+                "Right": [
+                    1,
+                    0,
+                    0
+                ],
+                "_yaw": -1.5707964,
+                "_pitch": 0,
+                "_fov": 1.5707964,
+                "Speed": 1,
+                "_gameObject": "b59433be-0a89-4a75-81b8-b7901ce4cc04",
+                "Name": "NewComponent",
+                "Guid": "fb70211b-3445-4458-b1f3-5206f7583ad7",
+                "_name": "NewComponent",
+                "_guid": "fb70211b-3445-4458-b1f3-5206f7583ad7"
+            }
+        }
+    ]
 }

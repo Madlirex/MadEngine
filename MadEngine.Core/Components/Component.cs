@@ -13,8 +13,11 @@ public abstract class Component : MadObject
     
     internal void AssignGameObject(GameObject gameObject)
     {
+        OnGameObjectAssign(gameObject);
         _gameObject = gameObject;
     }
+
+    protected virtual void OnGameObjectAssign(GameObject gameObject) {}
 
     public virtual void Awake() {}
     public virtual void Start() {}
